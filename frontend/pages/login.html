@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Log in to CookBook.">
+    <title>Log in | CookBook</title>
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="/css/base.css">
+</head>
+<body class="page-center">
+    <div class="frying-pan" aria-hidden="true"></div>
+    <div class="salt-shaker" aria-hidden="true"></div>
+    <div class="knife" aria-hidden="true"></div>
+    <div class="carrot" aria-hidden="true"></div>
+    <main class="container">
+        <div class="header-shape"></div>
+        <div class="logo-circle"><img src="/assets/logo.png" alt="CookBook logo"></div>
+        <h2>Welcome Back!</h2>
+        <p>Log in to explore and save your favorite recipes.</p>
+        <form id="auth-form" data-mode="login" novalidate>
+            <div>
+                <label for="email" class="sr-only">Email</label>
+                <input type="email" id="email" name="email" placeholder="Email" autocomplete="email" required>
+            </div>
+            <div>
+                <label for="password" class="sr-only">Password</label>
+                <input type="password" id="password" name="password" placeholder="Password" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn btn-block">Login</button>
+            <div id="form-messages" class="form-message" role="alert" aria-live="polite"></div>
+        </form>
+        <p class="switch">New here? <a href="/signup">Create an account</a></p>
+        <div class="footer-shape"></div>
+    </main>
+    <script type="module" src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,474 @@
+/* ==========================================================================
+   CookBook - shared styles (variables, typography, forms, buttons, cards)
+   ========================================================================== */
+
+:root {
+    --primary-color: #FF6B6B;
+    --primary-hover: #FF9E6B;
+    --background-color: #FCEADE;
+    --text-color: #2B2B2B;
+    --muted-color: #5f5f5f;
+    --card-bg: #FFFFFF;
+    --secondary-color: #6A67CE;
+    --highlight-color: #FFD93D;
+    --tag-bg-color: #fcc3c5;
+    --error-color: #d93636;
+    --success-color: #2e8b57;
+    --shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    background: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    color: var(--secondary-color);
+}
+
+h1, h2, h3 {
+    color: var(--text-color);
+    line-height: 1.25;
+}
+
+p {
+    color: var(--muted-color);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+:focus-visible {
+    outline: 3px solid var(--secondary-color);
+    outline-offset: 2px;
+}
+
+/* ---------- Centered card pages (home, login, signup, forms, 404) ---------- */
+
+body.page-center {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 32px 16px;
+    overflow-x: hidden;
+}
+
+body.page-form {
+    align-items: flex-start;
+    padding-top: 56px;
+    padding-bottom: 56px;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: min(420px, 100%);
+    background: var(--card-bg);
+    padding: 112px 40px 44px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    overflow: hidden;
+}
+
+.container.wide {
+    width: min(540px, 100%);
+}
+
+.container.extra-wide {
+    width: min(760px, 100%);
+}
+
+.container h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 10px;
+}
+
+.container h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 10px;
+}
+
+.logo-circle {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 84px;
+    height: 84px;
+    background: var(--background-color);
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.logo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.header-shape,
+.footer-shape {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    opacity: 0.8;
+    box-shadow: var(--shadow);
+    pointer-events: none;
+}
+
+.header-shape {
+    top: -40px;
+    left: -40px;
+    background: var(--highlight-color);
+}
+
+.footer-shape {
+    bottom: -40px;
+    right: -40px;
+    background: var(--secondary-color);
+}
+
+/* ---------- Decorative kitchen icons ---------- */
+
+.frying-pan, .salt-shaker, .knife, .carrot {
+    position: fixed;
+    z-index: 0;
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.frying-pan   { top: 20px;    right: 30px; width: 120px; height: 120px; background-image: url('/assets/frying_pan_icon.png'); }
+.salt-shaker  { top: 30px;    left: 30px;  width: 120px; height: 120px; background-image: url('/assets/salt_shaker_icon.png'); }
+.knife        { bottom: 30px; left: 40px;  width: 100px; height: 100px; background-image: url('/assets/knife_icon.png'); }
+.carrot       { bottom: 50px; right: 50px; width: 100px; height: 100px; background-image: url('/assets/carrot_icon.png'); }
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover:not(:disabled) {
+    background: var(--primary-hover);
+    box-shadow: 5px 5px 12px rgba(0, 0, 0, 0.3);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: var(--secondary-color);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #5552b5;
+}
+
+.btn-danger {
+    background: var(--error-color);
+}
+
+.btn-danger:hover:not(:disabled) {
+    background: #b62a2a;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    box-shadow: none;
+}
+
+.btn-outline:hover:not(:disabled) {
+    background: var(--primary-color);
+    color: #fff;
+    box-shadow: none;
+}
+
+.btn.btn-small {
+    padding: 6px 14px;
+    font-size: 14px;
+    box-shadow: none;
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+}
+
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.btn-group .btn {
+    flex: 1 1 140px;
+}
+
+/* ---------- Forms ---------- */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.container label {
+    text-align: left;
+}
+
+.hint {
+    display: block;
+    font-weight: 400;
+    font-size: 12px;
+    color: var(--muted-color);
+    margin-top: 2px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--text-color);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary-color);
+}
+
+input.valid, textarea.valid, select.valid { border-color: #4CAF50; }
+input.invalid, textarea.invalid, select.invalid { border-color: var(--error-color); }
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 14px;
+    align-items: end;           /* labels may wrap differently - keep the inputs level */
+}
+
+.form-row > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-width: 0;
+}
+
+.switch {
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.switch a {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.switch a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Messages ---------- */
+
+.error-messages,
+.form-message {
+    margin-top: 12px;
+    font-size: 14px;
+    text-align: left;
+    width: 100%;
+}
+
+.error-messages:empty,
+.form-message:empty {
+    display: none;
+}
+
+.error-text {
+    margin: 4px 0;
+    color: var(--error-color);
+}
+
+.success-text {
+    margin: 4px 0;
+    color: var(--success-color);
+}
+
+.info-text {
+    margin: 4px 0;
+    color: var(--secondary-color);
+}
+
+#toast-host {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    width: min(92vw, 420px);
+    pointer-events: none;
+}
+
+.toast {
+    padding: 12px 18px;
+    border-radius: 8px;
+    background: #333;
+    color: #fff;
+    font-size: 14px;
+    box-shadow: var(--shadow);
+}
+
+.toast-success { background: var(--success-color); }
+.toast-error { background: var(--error-color); }
+
+/* ---------- Image upload (recipe form) ---------- */
+
+.file-upload {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.file-upload .file-label {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 12px;
+    text-align: center;
+    background: var(--primary-color);
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.file-upload:hover .file-label {
+    background: var(--primary-hover);
+}
+
+.file-upload input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    padding: 0;
+    border: 0;
+}
+
+.recipe-image {
+    display: none;
+    width: 100%;
+    max-width: 300px;
+    margin: 6px auto 0;
+    border-radius: 10px;
+}
+
+.recipe-image.visible {
+    display: block;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+    .frying-pan, .salt-shaker, .knife, .carrot {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 112px 22px 32px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

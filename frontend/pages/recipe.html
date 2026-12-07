@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View a recipe on CookBook.">
+    <title>Recipe | CookBook</title>
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="app">
+    <header class="top-header">
+        <div class="header-inner">
+            <a href="/recipes" class="brand"><img src="/assets/logo.png" alt=""><span>CookBook</span></a>
+            <nav class="top-nav" aria-label="Main">
+                <a href="/recipes">Recipes</a>
+                <a href="/add-recipe" data-auth="in" class="hidden">Add recipe</a>
+                <a href="/add-ingredient" data-auth="in" class="hidden">Ingredients</a>
+                <a href="/login" data-auth="out">Log in</a>
+                <a href="/signup" data-auth="out" class="btn btn-small">Sign up</a>
+                <button type="button" id="logout-btn" class="btn btn-small hidden" data-auth="in">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content no-sidebar">
+        <article class="recipe-detail" id="recipe-detail" aria-live="polite">
+            <p class="loading-state">Loading recipe…</p>
+        </article>
+    </main>
+
+    <script type="module" src="/js/recipe-detail.js"></script>
+</body>
+</html>

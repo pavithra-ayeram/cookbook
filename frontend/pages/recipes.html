@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse and filter recipes by ingredient, allergen, time, calories and appliance.">
+    <title>Recipes | CookBook</title>
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="app">
+    <header class="top-header">
+        <div class="header-inner">
+            <a href="/recipes" class="brand"><img src="/assets/logo.png" alt=""><span>CookBook</span></a>
+            <nav class="top-nav" aria-label="Main">
+                <a href="/recipes">Recipes</a>
+                <a href="/add-recipe" data-auth="in" class="hidden">Add recipe</a>
+                <a href="/add-ingredient" data-auth="in" class="hidden">Ingredients</a>
+                <a href="/login" data-auth="out">Log in</a>
+                <a href="/signup" data-auth="out" class="btn btn-small">Sign up</a>
+                <button type="button" id="logout-btn" class="btn btn-small hidden" data-auth="in">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar" id="sidebar" aria-label="Recipe filters">
+            <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-expanded="true" aria-controls="filter-section">
+                <span aria-hidden="true">☰</span> <span class="toggle-text">Filters</span>
+            </button>
+
+            <div class="filter-section" id="filter-section">
+                <div id="selected-filters" aria-live="polite"></div>
+
+                <form id="filter-form" novalidate>
+                    <h2>Search</h2>
+                    <label for="search-input" class="sr-only">Search recipes</label>
+                    <input type="search" id="search-input" placeholder="Title or description…" autocomplete="off">
+
+                    <h2>Ingredients</h2>
+                    <label for="ingredient-input" class="sr-only">Ingredient to include</label>
+                    <div class="filter-add">
+                        <input type="text" id="ingredient-input" placeholder="Must contain…" autocomplete="off">
+                        <button type="button" id="add-ingredient" aria-label="Add ingredient filter">Add</button>
+                    </div>
+
+                    <h2>Avoid allergens</h2>
+                    <label for="allergen-input" class="sr-only">Allergen to avoid</label>
+                    <div class="filter-add">
+                        <input type="text" id="allergen-input" placeholder="e.g. peanut" autocomplete="off">
+                        <button type="button" id="avoid-allergen" aria-label="Add allergen filter">Avoid</button>
+                    </div>
+
+                    <h2>Appliance</h2>
+                    <label for="device-input" class="sr-only">Appliance used</label>
+                    <div class="filter-add">
+                        <input type="text" id="device-input" placeholder="e.g. oven" autocomplete="off">
+                        <button type="button" id="add-device" aria-label="Add appliance filter">Add</button>
+                    </div>
+
+                    <h2>Limits</h2>
+                    <label for="time-filter" class="sr-only">Maximum cooking time in minutes</label>
+                    <input type="number" id="time-filter" placeholder="Max cooking time (min)" min="1">
+                    <label for="calories-filter" class="sr-only">Maximum calories per serving</label>
+                    <input type="number" id="calories-filter" placeholder="Max calories (kcal)" min="0">
+
+                    <div class="filter-actions">
+                        <button type="submit" id="apply-filters" class="btn">Apply</button>
+                        <button type="button" id="clear-filters" class="btn btn-outline">Clear</button>
+                    </div>
+                </form>
+            </div>
+        </aside>
+
+        <main class="main-content" id="main-content">
+            <div class="page-heading">
+                <h1>Recipes</h1>
+                <div class="tabs" role="tablist" aria-label="Recipe scope">
+                    <button type="button" role="tab" data-tab="all" aria-selected="true">All recipes</button>
+                    <button type="button" role="tab" data-tab="mine" aria-selected="false">My recipes</button>
+                </div>
+            </div>
+            <p class="results-summary" id="results-summary" aria-live="polite"></p>
+            <div id="recipe-results"></div>
+            <button type="button" id="load-more" class="btn btn-outline load-more hidden">Load more</button>
+        </main>
+    </div>
+
+    <script type="module" src="/js/recipes.js"></script>
+</body>
+</html>

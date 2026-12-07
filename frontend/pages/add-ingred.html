@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Add and manage ingredients.">
+    <title>Add Ingredient | CookBook</title>
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="page-center page-form">
+    <div class="frying-pan" aria-hidden="true"></div>
+    <div class="salt-shaker" aria-hidden="true"></div>
+    <div class="knife" aria-hidden="true"></div>
+    <div class="carrot" aria-hidden="true"></div>
+    <main class="container wide">
+        <div class="header-shape"></div>
+        <div class="logo-circle"><img src="/assets/logo.png" alt="CookBook logo"></div>
+        <h2>Ingredients</h2>
+        <p>Add a new ingredient, or browse the ones already available.</p>
+
+        <form id="ingredient-form" novalidate>
+            <div>
+                <label for="ingredient-name">Ingredient Name</label>
+                <input type="text" id="ingredient-name" maxlength="100" required>
+            </div>
+            <div>
+                <label for="category">Category</label>
+                <input type="text" id="category" maxlength="50" list="category-options" placeholder="e.g. vegetable" required>
+                <datalist id="category-options">
+                    <option value="vegetable"><option value="fruit"><option value="dairy"><option value="grain">
+                    <option value="protein"><option value="spice"><option value="oil"><option value="other">
+                </datalist>
+            </div>
+            <button type="submit" class="btn btn-block" id="submit-btn">Add Ingredient</button>
+            <div class="error-messages" id="error-messages" role="alert" aria-live="polite"></div>
+        </form>
+
+        <hr>
+        <div>
+            <label for="ingredient-search">Search existing ingredients</label>
+            <input type="search" id="ingredient-search" placeholder="Type to search…">
+            <ul class="ingredient-table" id="ingredient-list" aria-live="polite"></ul>
+        </div>
+
+        <div class="btn-group"><a href="/recipes" class="btn btn-outline">Back to Recipes</a></div>
+        <div class="footer-shape"></div>
+    </main>
+    <script type="module" src="/js/ingred.js"></script>
+</body>
+</html>

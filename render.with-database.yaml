@@ -1,0 +1,32 @@
+# Render Blueprint for CookBook that ALSO creates a free Postgres database (native Python, no Docker).
+# Only use this if your workspace has no free Postgres yet (Render allows one per workspace).
+# To use it: copy it over render.yaml, or pick this file name when creating the Blueprint.
+
+databases:
+  - name: cookbook-db
+    databaseName: cookbook
+    user: cookbook
+    plan: free
+
+services:
+  - type: web
+    name: cookbook
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: >-
+      python -m backend.prestart && alembic upgrade head && if [ "$SEED_DEMO_DATA" = "true" ]; then python -m backend.seed; fi && uvicorn backend.main:app --host 0.0.0.0 --port $PORT --proxy-headers
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cookbook-db
+          property: connectionString
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"
+      - key: SEED_DEMO_DATA
+        value: "true"

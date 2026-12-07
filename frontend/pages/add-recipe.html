@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Add a new recipe to CookBook.">
+    <title>Add Recipe | CookBook</title>
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="/css/base.css">
+</head>
+<body class="page-center page-form">
+    <div class="frying-pan" aria-hidden="true"></div>
+    <div class="salt-shaker" aria-hidden="true"></div>
+    <div class="knife" aria-hidden="true"></div>
+    <div class="carrot" aria-hidden="true"></div>
+    <main class="container wide">
+        <div class="header-shape"></div>
+        <div class="logo-circle"><img src="/assets/logo.png" alt="CookBook logo"></div>
+        <h2 id="form-heading">Add a New Recipe</h2>
+
+        <form id="recipe-form" novalidate>
+            <div>
+                <label for="recipe-name">Recipe Name</label>
+                <input type="text" id="recipe-name" maxlength="120" required>
+            </div>
+            <div>
+                <label for="recipe-description">Short Description <span class="hint">(optional)</span></label>
+                <input type="text" id="recipe-description" maxlength="500">
+            </div>
+            <div class="form-row">
+                <div>
+                    <label for="cooking-time">Cooking Time <span class="hint">(minutes)</span></label>
+                    <input type="number" id="cooking-time" min="1" max="10080" step="1" required>
+                </div>
+                <div>
+                    <label for="servings">Servings <span class="hint">(people)</span></label>
+                    <input type="number" id="servings" min="1" max="100" step="1" value="1">
+                </div>
+                <div>
+                    <label for="calories">Calories <span class="hint">(kcal/serving, optional)</span></label>
+                    <input type="number" id="calories" min="0" max="20000" step="1">
+                </div>
+            </div>
+            <div>
+                <label for="cooking-devices">Cooking Devices <span class="hint">(comma separated, e.g. oven, microwave)</span></label>
+                <input type="text" id="cooking-devices">
+            </div>
+            <div>
+                <label for="allergens">Allergens <span class="hint">(comma separated, e.g. nuts, dairy)</span></label>
+                <input type="text" id="allergens">
+            </div>
+            <div>
+                <label for="recipe-ingredients">Ingredients <span class="hint">(one per line; add an amount after a colon, e.g. "flour: 2 cups")</span></label>
+                <textarea id="recipe-ingredients" rows="5" placeholder="flour: 2 cups&#10;salt: 1 tsp&#10;eggs: 3"></textarea>
+            </div>
+            <div>
+                <label for="recipe-steps">Steps</label>
+                <textarea id="recipe-steps" rows="6" placeholder="Write step-by-step instructions" required></textarea>
+            </div>
+            <div>
+                <label for="recipe-image">Photo <span class="hint">(optional, PNG/JPEG/GIF/WebP, max 5 MB)</span></label>
+                <div class="file-upload">
+                    <span class="file-label">Choose File</span>
+                    <input type="file" id="recipe-image" accept="image/png,image/jpeg,image/gif,image/webp">
+                </div>
+                <img id="preview" class="recipe-image" alt="Recipe preview">
+                <button type="button" id="remove-image" class="btn btn-outline btn-small hidden">Remove photo</button>
+            </div>
+
+            <button type="submit" class="btn btn-block" id="submit-btn">Add Recipe</button>
+            <div class="error-messages" id="error-messages" role="alert" aria-live="polite"></div>
+        </form>
+
+        <div class="btn-group"><a href="/recipes" class="btn btn-outline">Back to Recipes</a></div>
+        <div class="footer-shape"></div>
+    </main>
+    <script type="module" src="/js/recipe-form.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# Render Blueprint for CookBook  (https://render.com/docs/blueprint-spec)
+# Native Python runtime - no Docker involved.
+#
+# This version REUSES the Postgres database you already have on Render
+# (a workspace can only have one free Postgres, so we do not create another).
+# When you apply the Blueprint, Render asks you to paste DATABASE_URL:
+#   Dashboard -> your Postgres -> Connections -> "Internal Database URL"
+#
+# No database yet?  Use render.with-database.yaml instead (see README).
+# The Python version comes from the .python-version file in the repo root.
+
+services:
+  - type: web
+    name: cookbook
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # On every start: wait for the database, apply migrations, optionally load demo data, run the server.
+    startCommand: >-
+      python -m backend.prestart && alembic upgrade head && if [ "$SEED_DEMO_DATA" = "true" ]; then python -m backend.seed; fi && uvicorn backend.main:app --host 0.0.0.0 --port $PORT --proxy-headers
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: SECRET_KEY        # random value generated once by Render
+        generateValue: true
+      - key: DATABASE_URL      # you are prompted for this; paste the Internal Database URL
+        sync: false
+      - key: FORWARDED_ALLOW_IPS   # so login throttling sees real client IPs behind Render's proxy
+        value: "*"
+      - key: SEED_DEMO_DATA    # "true" = load 12 demo recipes + photos on every start (demo site only!)
+        value: "true"
+      - key: RESET_LEGACY_SCHEMA   # set to "true" for ONE deploy if the database holds tables of the
+        value: "false"             # old CookBook version - it DELETES those old tables, see README
