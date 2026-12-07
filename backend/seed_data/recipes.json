@@ -1,0 +1,717 @@
+{
+  "users": [
+    {
+      "username": "demo",
+      "email": "demo@example.com",
+      "password": "demo12345"
+    },
+    {
+      "username": "maria",
+      "email": "maria@example.com",
+      "password": "demo12345"
+    }
+  ],
+  "recipes": [
+    {
+      "title": "Garlic Butter Pasta",
+      "owner": "demo",
+      "image": "seedgarlicbutterpasta.jpg",
+      "description": "A 15-minute weeknight classic: glossy garlic butter, parmesan and fresh parsley.",
+      "cooking_time": 15,
+      "servings": 2,
+      "calories": 520,
+      "devices": [
+        "stove"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy"
+      ],
+      "ingredients": [
+        {
+          "name": "spaghetti",
+          "quantity": "200 g",
+          "category": "grain"
+        },
+        {
+          "name": "butter",
+          "quantity": "3 tbsp",
+          "category": "dairy"
+        },
+        {
+          "name": "garlic",
+          "quantity": "4 cloves",
+          "category": "vegetable"
+        },
+        {
+          "name": "parmesan",
+          "quantity": "30 g",
+          "category": "dairy"
+        },
+        {
+          "name": "parsley",
+          "quantity": "2 tbsp, chopped",
+          "category": "herb"
+        },
+        {
+          "name": "salt",
+          "quantity": "1 tsp",
+          "category": "spice"
+        },
+        {
+          "name": "black pepper",
+          "quantity": "1/2 tsp",
+          "category": "spice"
+        }
+      ],
+      "instructions": "1. Boil the spaghetti in well-salted water until al dente. Save a mug of the pasta water, then drain.\n2. Melt the butter in a large pan over medium heat and cook the sliced garlic for 1 minute until fragrant (do not brown it).\n3. Add the pasta and a splash of pasta water; toss until glossy.\n4. Off the heat, stir in the parmesan, parsley and pepper. Taste and add salt."
+    },
+    {
+      "title": "Microwave Mug Omelette",
+      "owner": "demo",
+      "image": "seedmugomelette.jpg",
+      "description": "Breakfast in under five minutes with almost no washing up.",
+      "cooking_time": 5,
+      "servings": 1,
+      "calories": 210,
+      "devices": [
+        "microwave"
+      ],
+      "allergens": [
+        "egg",
+        "dairy"
+      ],
+      "ingredients": [
+        {
+          "name": "egg",
+          "quantity": "2",
+          "category": "protein"
+        },
+        {
+          "name": "milk",
+          "quantity": "2 tbsp",
+          "category": "dairy"
+        },
+        {
+          "name": "bell pepper",
+          "quantity": "1/4, diced",
+          "category": "vegetable"
+        },
+        {
+          "name": "cheddar",
+          "quantity": "2 tbsp, grated",
+          "category": "dairy"
+        },
+        {
+          "name": "chives",
+          "quantity": "1 tsp, chopped",
+          "category": "herb"
+        },
+        {
+          "name": "salt",
+          "quantity": "1 pinch",
+          "category": "spice"
+        }
+      ],
+      "instructions": "1. Grease a large mug and whisk the eggs, milk and salt in it.\n2. Stir in the bell pepper, cheddar and chives.\n3. Microwave on high for 45 seconds, stir, then microwave for another 45 seconds until just set.\n4. Let it stand for 30 seconds and eat straight from the mug."
+    },
+    {
+      "title": "Roasted Veggie Tray Bake",
+      "owner": "demo",
+      "image": "seedroastedveggietraybake.jpg",
+      "description": "Dairy-free, nut-free and easy to scale - one tray, minimal effort.",
+      "cooking_time": 45,
+      "servings": 4,
+      "calories": 180,
+      "devices": [
+        "oven"
+      ],
+      "allergens": [],
+      "ingredients": [
+        {
+          "name": "carrot",
+          "quantity": "4, cut into batons",
+          "category": "vegetable"
+        },
+        {
+          "name": "potato",
+          "quantity": "500 g, cubed",
+          "category": "vegetable"
+        },
+        {
+          "name": "red onion",
+          "quantity": "1, in wedges",
+          "category": "vegetable"
+        },
+        {
+          "name": "garlic",
+          "quantity": "3 cloves, whole",
+          "category": "vegetable"
+        },
+        {
+          "name": "olive oil",
+          "quantity": "3 tbsp",
+          "category": "oil"
+        },
+        {
+          "name": "thyme",
+          "quantity": "1 tsp",
+          "category": "herb"
+        },
+        {
+          "name": "salt",
+          "quantity": "1 tsp",
+          "category": "spice"
+        },
+        {
+          "name": "black pepper",
+          "quantity": "1/2 tsp",
+          "category": "spice"
+        }
+      ],
+      "instructions": "1. Heat the oven to 200 C (180 C fan).\n2. Toss all the vegetables with the olive oil, thyme, salt and pepper directly on a large baking tray.\n3. Roast for 35-40 minutes, turning once, until golden and tender.\n4. Serve hot, or cold the next day in a lunchbox."
+    },
+    {
+      "title": "Creamy Tomato Basil Soup",
+      "owner": "maria",
+      "image": "seedtomatobasilsoup.jpg",
+      "description": "Velvety soup that tastes like summer, ready in about 35 minutes.",
+      "cooking_time": 35,
+      "servings": 4,
+      "calories": 230,
+      "devices": [
+        "stove",
+        "blender"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "ingredients": [
+        {
+          "name": "tomato",
+          "quantity": "800 g, chopped",
+          "category": "vegetable"
+        },
+        {
+          "name": "onion",
+          "quantity": "1, diced",
+          "category": "vegetable"
+        },
+        {
+          "name": "garlic",
+          "quantity": "2 cloves",
+          "category": "vegetable"
+        },
+        {
+          "name": "vegetable stock",
+          "quantity": "500 ml",
+          "category": "pantry"
+        },
+        {
+          "name": "cream",
+          "quantity": "100 ml",
+          "category": "dairy"
+        },
+        {
+          "name": "basil",
+          "quantity": "1 handful",
+          "category": "herb"
+        },
+        {
+          "name": "olive oil",
+          "quantity": "2 tbsp",
+          "category": "oil"
+        },
+        {
+          "name": "sugar",
+          "quantity": "1 tsp",
+          "category": "pantry"
+        },
+        {
+          "name": "salt",
+          "quantity": "1 tsp",
+          "category": "spice"
+        }
+      ],
+      "instructions": "1. Soften the onion in the olive oil for 5 minutes, add the garlic and cook 1 more minute.\n2. Add the tomatoes, stock, sugar and salt. Simmer for 20 minutes.\n3. Add most of the basil and blend until completely smooth.\n4. Stir in the cream, reheat gently and serve with the remaining basil."
+    },
+    {
+      "title": "Egg Fried Rice",
+      "owner": "maria",
+      "image": "seedeggfriedrice.jpg",
+      "description": "The best use for leftover rice: fast, savoury and full of vegetables.",
+      "cooking_time": 20,
+      "servings": 3,
+      "calories": 410,
+      "devices": [
+        "stove"
+      ],
+      "allergens": [
+        "egg",
+        "soy"
+      ],
+      "ingredients": [
+        {
+          "name": "cooked rice",
+          "quantity": "3 cups, cold",
+          "category": "grain"
+        },
+        {
+          "name": "egg",
+          "quantity": "2",
+          "category": "protein"
+        },
+        {
+          "name": "frozen peas",
+          "quantity": "1/2 cup",
+          "category": "vegetable"
+        },
+        {
+          "name": "carrot",
+          "quantity": "1, finely diced",
+          "category": "vegetable"
+        },
+        {
+          "name": "spring onion",
+          "quantity": "3, sliced",
+          "category": "vegetable"
+        },
+        {
+          "name": "garlic",
+          "quantity": "2 cloves",
+          "category": "vegetable"
+        },
+        {
+          "name": "soy sauce",
+          "quantity": "2 tbsp",
+          "category": "sauce"
+        },
+        {
+          "name": "sesame oil",
+          "quantity": "1 tsp",
+          "category": "oil"
+        },
+        {
+          "name": "vegetable oil",
+          "quantity": "1 tbsp",
+          "category": "oil"
+        }
+      ],
+      "instructions": "1. Heat the vegetable oil in a wok over high heat and stir-fry the carrot and garlic for 2 minutes.\n2. Push everything aside, scramble the eggs in the gap, then mix them through.\n3. Add the cold rice and peas; fry for 4-5 minutes, breaking up any clumps.\n4. Season with soy sauce and sesame oil, and finish with the spring onions."
+    },
+    {
+      "title": "Margherita Pizza",
+      "owner": "demo",
+      "image": "seedmargheritapizza.jpg",
+      "description": "Crisp base, bright tomato sauce, melty mozzarella and fresh basil.",
+      "cooking_time": 30,
+      "servings": 2,
+      "calories": 640,
+      "devices": [
+        "oven"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy"
+      ],
+      "ingredients": [
+        {
+          "name": "pizza dough",
+          "quantity": "250 g",
+          "category": "grain"
+        },
+        {
+          "name": "tomato sauce",
+          "quantity": "1/2 cup",
+          "category": "sauce"
+        },
+        {
+          "name": "mozzarella",
+          "quantity": "150 g, torn",
+          "category": "dairy"
+        },
+        {
+          "name": "basil",
+          "quantity": "8 leaves",
+          "category": "herb"
+        },
+        {
+          "name": "olive oil",
+          "quantity": "1 tbsp",
+          "category": "oil"
+        },
+        {
+          "name": "flour",
+          "quantity": "1 tbsp, for dusting",
+          "category": "grain"
+        },
+        {
+          "name": "salt",
+          "quantity": "1 pinch",
+          "category": "spice"
+        }
+      ],
+      "instructions": "1. Heat the oven to its highest setting (about 250 C) with a baking tray inside.\n2. Stretch the dough on a floured surface into a thin round and place it on baking paper.\n3. Spread with tomato sauce, scatter over the mozzarella and add a pinch of salt.\n4. Slide onto the hot tray and bake 8-10 minutes until the crust is blistered.\n5. Top with basil and a drizzle of olive oil."
+    },
+    {
+      "title": "Greek Salad",
+      "owner": "maria",
+      "image": "seedgreeksalad.jpg",
+      "description": "Crunchy, salty and fresh - no cooking required.",
+      "cooking_time": 10,
+      "servings": 2,
+      "calories": 260,
+      "devices": [],
+      "allergens": [
+        "dairy"
+      ],
+      "ingredients": [
+        {
+          "name": "cucumber",
+          "quantity": "1, sliced",
+          "category": "vegetable"
+        },
+        {
+          "name": "tomato",
+          "quantity": "3, in wedges",
+          "category": "vegetable"
+        },
+        {
+          "name": "red onion",
+          "quantity": "1/2, thinly sliced",
+          "category": "vegetable"
+        },
+        {
+          "name": "kalamata olives",
+          "quantity": "1/2 cup",
+          "category": "pantry"
+        },
+        {
+          "name": "feta",
+          "quantity": "100 g, cubed",
+          "category": "dairy"
+        },
+        {
+          "name": "olive oil",
+          "quantity": "3 tbsp",
+          "category": "oil"
+        },
+        {
+          "name": "red wine vinegar",
+          "quantity": "1 tbsp",
+          "category": "pantry"
+        },
+        {
+          "name": "oregano",
+          "quantity": "1 tsp, dried",
+          "category": "herb"
+        },
+        {
+          "name": "salt",
+          "quantity": "1 pinch",
+          "category": "spice"
+        }
+      ],
+      "instructions": "1. Combine the cucumber, tomato, red onion and olives in a large bowl.\n2. Whisk the olive oil, vinegar, oregano and salt, and pour over the salad.\n3. Top with the feta and serve right away."
+    },
+    {
+      "title": "Fluffy Pancakes",
+      "owner": "demo",
+      "image": "seedfluffypancakes.jpg",
+      "description": "Thick, fluffy weekend pancakes with blueberries and maple syrup.",
+      "cooking_time": 25,
+      "servings": 4,
+      "calories": 350,
+      "devices": [
+        "stove"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy",
+        "egg"
+      ],
+      "ingredients": [
+        {
+          "name": "flour",
+          "quantity": "200 g",
+          "category": "grain"
+        },
+        {
+          "name": "milk",
+          "quantity": "250 ml",
+          "category": "dairy"
+        },
+        {
+          "name": "egg",
+          "quantity": "1",
+          "category": "protein"
+        },
+        {
+          "name": "baking powder",
+          "quantity": "2 tsp",
+          "category": "pantry"
+        },
+        {
+          "name": "sugar",
+          "quantity": "2 tbsp",
+          "category": "pantry"
+        },
+        {
+          "name": "butter",
+          "quantity": "2 tbsp, melted",
+          "category": "dairy"
+        },
+        {
+          "name": "blueberry",
+          "quantity": "1/2 cup",
+          "category": "fruit"
+        },
+        {
+          "name": "maple syrup",
+          "quantity": "4 tbsp",
+          "category": "pantry"
+        },
+        {
+          "name": "salt",
+          "quantity": "1 pinch",
+          "category": "spice"
+        }
+      ],
+      "instructions": "1. Whisk the flour, baking powder, sugar and salt in a bowl.\n2. Beat the milk, egg and melted butter together, pour into the dry mix and stir until just combined (lumps are fine).\n3. Heat a lightly greased pan over medium heat and pour in about 1/4 cup of batter per pancake.\n4. Scatter blueberries on top, flip when bubbles appear, and cook until golden.\n5. Stack and serve with maple syrup."
+    },
+    {
+      "title": "Chickpea Coconut Curry",
+      "owner": "maria",
+      "image": "seedchickpeacoconutcurry.jpg",
+      "description": "A cosy, vegan one-pot curry that is ready in 30 minutes.",
+      "cooking_time": 30,
+      "servings": 4,
+      "calories": 380,
+      "devices": [
+        "stove"
+      ],
+      "allergens": [],
+      "ingredients": [
+        {
+          "name": "chickpeas",
+          "quantity": "2 cans (800 g), drained",
+          "category": "protein"
+        },
+        {
+          "name": "coconut milk",
+          "quantity": "400 ml",
+          "category": "pantry"
+        },
+        {
+          "name": "onion",
+          "quantity": "1, diced",
+          "category": "vegetable"
+        },
+        {
+          "name": "garlic",
+          "quantity": "3 cloves",
+          "category": "vegetable"
+        },
+        {
+          "name": "ginger",
+          "quantity": "1 tbsp, grated",
+          "category": "spice"
+        },
+        {
+          "name": "curry powder",
+          "quantity": "2 tbsp",
+          "category": "spice"
+        },
+        {
+          "name": "tomato",
+          "quantity": "2, chopped",
+          "category": "vegetable"
+        },
+        {
+          "name": "spinach",
+          "quantity": "2 handfuls",
+          "category": "vegetable"
+        },
+        {
+          "name": "rice",
+          "quantity": "1 1/2 cups",
+          "category": "grain"
+        },
+        {
+          "name": "cilantro",
+          "quantity": "1 handful",
+          "category": "herb"
+        },
+        {
+          "name": "lime",
+          "quantity": "1",
+          "category": "fruit"
+        }
+      ],
+      "instructions": "1. Cook the rice according to the packet.\n2. Soften the onion in a deep pan, then add the garlic, ginger and curry powder and stir for 1 minute.\n3. Add the tomatoes, chickpeas and coconut milk; simmer for 15 minutes.\n4. Stir through the spinach until wilted and finish with lime juice.\n5. Serve over rice topped with cilantro."
+    },
+    {
+      "title": "Peanut Noodles",
+      "owner": "demo",
+      "image": "seedpeanutnoodles.jpg",
+      "description": "Silky peanut-lime sauce on springy noodles. (Handy for testing the allergen filter!)",
+      "cooking_time": 15,
+      "servings": 2,
+      "calories": 590,
+      "devices": [
+        "stove"
+      ],
+      "allergens": [
+        "peanuts",
+        "gluten",
+        "soy"
+      ],
+      "ingredients": [
+        {
+          "name": "egg noodles",
+          "quantity": "200 g",
+          "category": "grain"
+        },
+        {
+          "name": "peanut butter",
+          "quantity": "3 tbsp",
+          "category": "pantry"
+        },
+        {
+          "name": "soy sauce",
+          "quantity": "2 tbsp",
+          "category": "sauce"
+        },
+        {
+          "name": "lime juice",
+          "quantity": "1 tbsp",
+          "category": "fruit"
+        },
+        {
+          "name": "honey",
+          "quantity": "1 tsp",
+          "category": "pantry"
+        },
+        {
+          "name": "garlic",
+          "quantity": "1 clove, grated",
+          "category": "vegetable"
+        },
+        {
+          "name": "spring onion",
+          "quantity": "2, sliced",
+          "category": "vegetable"
+        },
+        {
+          "name": "roasted peanuts",
+          "quantity": "2 tbsp, crushed",
+          "category": "protein"
+        },
+        {
+          "name": "chili flakes",
+          "quantity": "1/2 tsp",
+          "category": "spice"
+        }
+      ],
+      "instructions": "1. Cook the noodles, drain and rinse briefly under warm water.\n2. Whisk the peanut butter, soy sauce, lime juice, honey, garlic and 3 tbsp warm water into a smooth sauce.\n3. Toss the noodles in the sauce.\n4. Top with spring onions, crushed peanuts and chili flakes."
+    },
+    {
+      "title": "Avocado Toast with Egg",
+      "owner": "maria",
+      "image": "seedavocadotoastegg.jpg",
+      "description": "A café-style breakfast with creamy avocado, chili and a runny egg.",
+      "cooking_time": 10,
+      "servings": 1,
+      "calories": 330,
+      "devices": [
+        "toaster",
+        "stove"
+      ],
+      "allergens": [
+        "gluten",
+        "egg"
+      ],
+      "ingredients": [
+        {
+          "name": "bread",
+          "quantity": "2 slices",
+          "category": "grain"
+        },
+        {
+          "name": "avocado",
+          "quantity": "1 ripe",
+          "category": "fruit"
+        },
+        {
+          "name": "egg",
+          "quantity": "1",
+          "category": "protein"
+        },
+        {
+          "name": "lemon juice",
+          "quantity": "1 tsp",
+          "category": "fruit"
+        },
+        {
+          "name": "chili flakes",
+          "quantity": "1/4 tsp",
+          "category": "spice"
+        },
+        {
+          "name": "olive oil",
+          "quantity": "1 tsp",
+          "category": "oil"
+        },
+        {
+          "name": "salt",
+          "quantity": "1 pinch",
+          "category": "spice"
+        }
+      ],
+      "instructions": "1. Toast the bread until golden.\n2. Mash the avocado with the lemon juice and salt and spread it on the toast.\n3. Fry the egg in the olive oil until the white is set but the yolk is runny.\n4. Top with the egg and chili flakes."
+    },
+    {
+      "title": "Banana Oat Smoothie",
+      "owner": "demo",
+      "image": "seedbananaoatsmoothie.jpg",
+      "description": "A filling, no-added-sugar breakfast smoothie in five minutes.",
+      "cooking_time": 5,
+      "servings": 1,
+      "calories": 290,
+      "devices": [
+        "blender"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "ingredients": [
+        {
+          "name": "banana",
+          "quantity": "1 ripe",
+          "category": "fruit"
+        },
+        {
+          "name": "rolled oats",
+          "quantity": "3 tbsp",
+          "category": "grain"
+        },
+        {
+          "name": "milk",
+          "quantity": "250 ml",
+          "category": "dairy"
+        },
+        {
+          "name": "honey",
+          "quantity": "1 tsp",
+          "category": "pantry"
+        },
+        {
+          "name": "cinnamon",
+          "quantity": "1/2 tsp",
+          "category": "spice"
+        }
+      ],
+      "instructions": "1. Put all the ingredients in a blender.\n2. Blend on high for 45 seconds until completely smooth.\n3. Pour into a tall glass and drink immediately."
+    }
+  ]
+}

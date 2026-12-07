@@ -1,51 +1,159 @@
 # CookBook – Recipe Management System
 
-## Overview
-CookBook is a full-stack web application built with FastAPI that allows users to explore, search, and manage recipes with filters for ingredients, cooking time, dietary needs, and appliances.
+A full-stack web app for creating, browsing and filtering recipes.
+Users sign up, log in, upload recipes with photos, link ingredients (with amounts), and search
+the shared recipe collection by ingredient, allergen, appliance, cooking time and calories.
 
-## Tech Stack
-- Backend: Python, FastAPI
-- Frontend: HTML, CSS, JavaScript
-- Database: MySQL
+**Live demo:** https://recipe-website-516y.onrender.com/ *(verify it is running the latest version)*
+
+## Tech stack
+
+| Layer     | Technology |
+|-----------|------------|
+| Backend   | Python 3.12, FastAPI, SQLAlchemy 2.0, Pydantic v2, Alembic |
+| Auth      | JWT (PyJWT), bcrypt password hashing, login rate limiting |
+| Database  | MySQL 8 (production / Docker), SQLite (zero-config development), PostgreSQL also supported |
+| Frontend  | Vanilla HTML, CSS and JavaScript (ES modules) – no build step |
+| Tooling   | pytest, Docker + docker-compose, GitHub Actions CI |
 
 ## Features
-- Filter recipes by ingredients, allergens, calories, and time.
-- Device-based filtering (e.g., microwave, oven).
-- Debug panel for internal diagnostics and query testing.
-- RESTful API with dynamic routing and modular structure.
-- Responsive frontend using HTML, CSS, and JavaScript.
 
-## Dataset / DB Structure
-- `recipes` – Recipe ID, title, steps, time, servings, devices.
-- `ingredients` – Ingredient ID, name, category.
-- `recipe_ingredient` – Mapping between recipes and ingredients.
-- `users` – Basic user info and preferences.
+- Sign up / log in / log out with JWT sessions (expired sessions are handled gracefully)
+- Create, view, **edit and delete** recipes (owners only) with photo upload
+- Ingredients linked to recipes with amounts; shared ingredient catalogue
+- Server-side search and filters: text, ingredients (must contain all), **avoid allergens**,
+  appliances, max cooking time, max calories – with pagination
+- "All recipes" (public) and "My recipes" views
+- Responsive layout, accessible forms (labels, ARIA live regions, keyboard support)
+- Interactive API docs at `/docs`
 
-## Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/pavithra-ayeram/recipe-website.git
-   cd recipe-website
-   ```
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Ensure your MySQL database is configured correctly in the project settings.
+## Project structure
 
-## How to Use
-1. Start the app:
-   ```bash
-   uvicorn main:app --reload
-   ```
-2. Open your browser and go to:
-   ```
-   http://127.0.0.1:8000
-   ```
-3. Use the search and filter bar to narrow down recipes.
-4. Test backend routes via `/docs` (Swagger UI).
+```
+backend/            FastAPI app
+  main.py           app entry point: API under /api + serves the frontend
+  config.py         environment-based settings (no secrets in code)
+  models.py         User, Recipe, Ingredient, RecipeIngredient
+  schemas.py        request/response models and validation rules
+  auth.py           password hashing + JWT helpers
+  ratelimit.py      login throttling
+  routers/          auth, recipes, ingredients, uploads
+  seed.py           demo data loader
+  seed_data/        recipes.json + images/ used by the seed
+alembic/            database migrations
+frontend/
+  pages/            HTML pages
+  css/              base.css (shared) + app.css
+  js/               api.js (fetch wrapper), ui.js (helpers) + one module per page
+scripts/            generate_seed_images.py
+tests/              pytest suite (auth, recipes, filters, ingredients, uploads, seed, pages)
+Dockerfile, docker-compose.yml, .github/workflows/ci.yml
+```
 
-## Conclusion
-CookBook simplifies recipe exploration with a clean UI and powerful backend filtering. It is ideal for foodies and developers alike. 
+## Quick start (local, SQLite)
 
-Live demo: [https://recipe-website-516y.onrender.com/](https://recipe-website-516y.onrender.com/)
+```bash
+git clone https://github.com/pavithra-ayeram/recipe-website.git
+cd recipe-website
+
+python -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+cp .env.example .env                 # then set SECRET_KEY (command is in the file)
+alembic upgrade head                 # create the tables
+python -m backend.seed               # optional: demo users + 12 sample recipes with photos
+
+uvicorn backend.main:app --reload
+```
+
+Open http://127.0.0.1:8000 – API docs at http://127.0.0.1:8000/docs.
+Demo logins after seeding: `demo@example.com` or `maria@example.com`, password `demo12345` (**development only**).
+
+### Demo data
+
+`python -m backend.seed` loads **2 users, 12 recipes and ~60 ingredients**. Every recipe has a photo, a
+full ingredient list with amounts, cooking time, servings, calories, appliances, allergens and step-by-step
+instructions (e.g. try *Avoid allergen: peanut*, *Appliance: blender*, or *Max time: 15*).
+
+- It is safe to re-run: nothing is duplicated, and missing image files are restored.
+- With Docker: `docker compose exec web python -m backend.seed`
+- The data is in `backend/seed_data/recipes.json`; images in `backend/seed_data/images/`.
+- The images are **illustrations generated by `scripts/generate_seed_images.py`** (needs `pip install Pillow`),
+  not photographs. To use real photos, overwrite the files with the same names and re-run the seed command
+  after deleting the old copies from `uploads/`.
+
+## Run with Docker (app + MySQL)
+
+```bash
+cp .env.example .env     # set SECRET_KEY, MYSQL_PASSWORD, MYSQL_ROOT_PASSWORD
+docker compose up --build
+```
+
+The container applies migrations automatically, then serves the app on http://localhost:8000.
+Uploaded images live in the `uploads` volume.
+
+## Configuration
+
+All settings are environment variables (see `.env.example`).
+
+| Variable | Default | Purpose |
+|----------|---------|---------|
+| `ENVIRONMENT` | `development` | `production` refuses to start without `SECRET_KEY` |
+| `SECRET_KEY` | random per run (dev only) | signs JWTs – **required in production** |
+| `DATABASE_URL` | local SQLite file | e.g. `mysql+pymysql://user:pass@host/db?charset=utf8mb4` |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | `60` | login session length |
+| `UPLOAD_DIR` / `MAX_UPLOAD_MB` | `./uploads` / `5` | image storage |
+| `CORS_ORIGINS` | *(none)* | only if the frontend is hosted on another origin |
+| `LOGIN_MAX_ATTEMPTS` / `LOGIN_WINDOW_SECONDS` | `5` / `900` | login throttling |
+
+## API overview
+
+All endpoints are under `/api` (full schema at `/docs`).
+
+| Method | Path | Auth | Description |
+|--------|------|------|-------------|
+| POST | `/signup` | – | create an account |
+| POST | `/login` | – | returns a JWT |
+| GET | `/me` | ✔ | current user |
+| GET | `/recipes` | optional | search/filter: `q`, `ingredients`, `exclude_allergens`, `devices`, `max_time`, `max_calories`, `mine`, `skip`, `limit` |
+| GET | `/recipes/{id}` | – | one recipe |
+| POST | `/recipes` | ✔ | create |
+| PUT / DELETE | `/recipes/{id}` | ✔ owner | update / delete |
+| GET | `/ingredients` | – | list (`q`, `category`) |
+| POST | `/ingredients` | ✔ | create |
+| PUT / DELETE | `/ingredients/{id}` | ✔ creator | update / delete (not while in use) |
+| POST | `/uploads/image` | ✔ | upload PNG/JPEG/GIF/WebP, returns `{ "url": "/uploads/…" }` |
+| GET | `/health` | – | liveness + database check |
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+CI (`.github/workflows/ci.yml`) runs the tests, applies the migrations to a fresh database and
+syntax-checks the frontend JavaScript on every push.
+
+## Design notes & security
+
+- **No secrets in the repo** – configuration comes from the environment.
+- Passwords are hashed with bcrypt; login attempts are throttled per IP + email.
+- All user input is validated server-side (Pydantic) – the browser checks are only for convenience.
+- The frontend builds the DOM with `textContent`, so recipe text can never inject HTML (no XSS);
+  a strict Content-Security-Policy is sent as a second layer.
+- Uploads are identified by their file signature (not the client filename), size-limited and
+  stored under random names.
+- The JWT is kept in `localStorage` (simple, works with a static frontend). The trade-off is that an XSS
+  bug would expose it; HttpOnly cookies + CSRF protection are the next hardening step.
+- The login throttle is in-memory (per process). With several workers use a shared store such as Redis.
+- Allergen filtering is deliberately broad (substring match on tags **and** ingredient names): hiding too much
+  is safer than hiding too little. It is a convenience, not medical advice.
+- Hosts with an ephemeral filesystem (e.g. Render free tier) lose uploaded images on redeploy –
+  mount a persistent disk or move uploads to object storage (S3, Cloudinary).
+
+## Upgrading from the first version
+
+The database schema changed (new recipe fields, `recipe_ingredients` table, migrations). Start from a
+fresh database and run `alembic upgrade head`; old data is not migrated automatically.
