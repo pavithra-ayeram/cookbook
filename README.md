@@ -1,185 +1,370 @@
 # CookBook – Recipe Management System
 
-A full-stack web app for creating, browsing and filtering recipes.
-Users sign up, log in, upload recipes with photos, link ingredients (with amounts), and search
-the shared recipe collection by ingredient, allergen, appliance, cooking time and calories.
+A full-stack recipe management platform for creating, browsing, and discovering recipes. Users can register, log in, upload recipes with images, associate ingredients with quantities, and explore a shared recipe collection using filters for ingredients, allergens, appliances, cooking time, and calories.
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy)
+**Live Demo:** https://cookbook-flxf.onrender.com
 
-**Live demo:** https://recipe-website-516y.onrender.com/ *(verify it is running the latest version)*
+## Architecture
 
-## Tech stack
+```text
+┌────────────────────────┐   JSON over HTTP    ┌──────────────────────────┐
+│ Frontend               │ ──────────────────► │ FastAPI REST API         │
+│ HTML + CSS + JavaScript│ ◄────────────────── │ JWT auth · validation    │
+│ ES modules, no build   │                     │ SQLAlchemy · uploads     │
+└────────────────────────┘                     └────────────┬─────────────┘
+                                                           │
+                                                           ▼
+                                                ┌──────────────────────────┐
+                                                │ Relational Database      │
+                                                │ PostgreSQL (production)  │
+                                                │ SQLite (local)           │
+                                                │ MySQL 8 (supported)      │
+                                                └──────────────────────────┘
+```
 
-| Layer     | Technology |
-|-----------|------------|
-| Backend   | Python 3.10+ (3.12 recommended), FastAPI, SQLAlchemy 2.0, Pydantic v2, Alembic |
-| Auth      | JWT (PyJWT), bcrypt password hashing, login rate limiting |
-| Database  | SQLite (zero-config development), PostgreSQL (Render) or MySQL 8 |
-| Frontend  | Vanilla HTML, CSS and JavaScript (ES modules) – no build step |
-| Tooling   | pytest, GitHub Actions CI, Render Blueprint (native Python, no Docker) |
+### Production
+
+- **Application:** https://cookbook-flxf.onrender.com
+- **API:** Served under `/api` by the application
+- **API Documentation:** `/docs`
+- **Database:** PostgreSQL on Render (when configured)
+- **Health Check:** `/api/health`
+
+| Layer | Technology |
+|---|---|
+| Frontend | Vanilla HTML, CSS and JavaScript (ES modules), responsive layouts, no build step |
+| API | Python 3.10+, FastAPI, Pydantic v2, SQLAlchemy 2.0 |
+| Authentication | PyJWT, bcrypt password hashing, login rate limiting |
+| Database | PostgreSQL in production, SQLite locally, MySQL 8 supported |
+| Migrations | Alembic |
+| Tests / CI | pytest, GitHub Actions |
+| Hosting | Render, Blueprint-based deployment, native Python (no Docker) |
 
 ## Features
 
-- Sign up / log in / log out with JWT sessions (expired sessions are handled gracefully)
-- Create, view, **edit and delete** recipes (owners only) with photo upload
-- Ingredients linked to recipes with amounts; shared ingredient catalogue
-- Server-side search and filters: text, ingredients (must contain all), **avoid allergens**,
-  appliances, max cooking time, max calories – with pagination
-- "All recipes" (public) and "My recipes" views
-- Responsive layout, accessible forms (labels, ARIA live regions, keyboard support)
-- Interactive API docs at `/docs`
+- User registration, login and logout with JWT-based authentication and graceful expired-session handling.
+- Complete recipe CRUD operations, including creating, viewing, editing and deleting recipes.
+- Owner-based authorization: only recipe creators can modify or delete their recipes.
+- Recipe image uploads supporting PNG, JPEG, GIF and WebP.
+- Shared ingredient catalogue with ingredients linked to recipes through quantities and amounts.
+- Advanced server-side search and filtering:
+  - Text-based recipe search.
+  - Ingredient filtering (recipes must contain all selected ingredients).
+  - Allergen exclusion.
+  - Appliance and equipment filtering.
+  - Maximum cooking time.
+  - Maximum calorie limits.
+- Paginated recipe results.
+- Separate **All Recipes** (public collection) and **My Recipes** views.
+- Responsive interface with accessible forms, labels, ARIA live regions and keyboard support.
+- Interactive API documentation through FastAPI's `/docs` endpoint.
 
-## Project structure
+## Project Structure
 
-```
-backend/            FastAPI app
-  main.py           app entry point: API under /api + serves the frontend
-  config.py         environment-based settings (no secrets in code)
-  models.py         User, Recipe, Ingredient, RecipeIngredient
-  schemas.py        request/response models and validation rules
-  auth.py           password hashing + JWT helpers
-  ratelimit.py      login throttling
-  routers/          auth, recipes, ingredients, uploads
-  seed.py           demo data loader
-  seed_data/        recipes.json + images/ used by the seed
-alembic/            database migrations
+```text
+backend/
+  main.py              API entry point and frontend serving
+  config.py            Environment-based application settings
+  models.py            User, Recipe, Ingredient, RecipeIngredient
+  schemas.py           Pydantic request/response models and validation
+  auth.py              Password hashing and JWT helpers
+  ratelimit.py         Login throttling
+  routers/
+    auth.py            Authentication endpoints
+    recipes.py         Recipe CRUD, search and filtering
+    ingredients.py     Ingredient catalogue endpoints
+    uploads.py         Image upload endpoints
+  seed.py              Demo data loader
+  seed_data/
+    recipes.json       Sample recipe data
+    images/            Generated recipe illustrations
+
+alembic/
+  migrations/          Database schema migrations
+
 frontend/
-  pages/            HTML pages
-  css/              base.css (shared) + app.css
-  js/               api.js (fetch wrapper), ui.js (helpers) + one module per page
-scripts/            generate_seed_images.py
-tests/              pytest suite (auth, recipes, filters, ingredients, uploads, seed, pages)
-render.yaml, render.with-database.yaml, .python-version, .github/workflows/ci.yml
+  pages/               HTML pages
+  css/
+    base.css           Shared styles
+    app.css            Application styles
+  js/
+    api.js             Fetch wrapper and API communication
+    ui.js              Shared UI helpers
+    ...                Page-specific JavaScript modules
+
+scripts/
+  generate_seed_images.py
+
+tests/
+  ...                  Authentication, recipes, filters,
+                       ingredients, uploads, seed and pages
+
+render.yaml
+render.with-database.yaml
+.python-version
+.github/workflows/
+  ci.yml
 ```
 
-## Quick start (local, SQLite)
+## Getting Started
+
+### Prerequisites
+
+- Python 3.10+ (Python 3.12 recommended).
+- Git.
+- pip and Python virtual environment support.
+
+### Local Setup (Windows)
 
 ```bash
 git clone https://github.com/pavithra-ayeram/recipe-website.git
 cd recipe-website
 
 python -m venv .venv
-source .venv/bin/activate            # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+.venv\Scripts\activate
 
-cp .env.example .env                 # then set SECRET_KEY (command is in the file)
-alembic upgrade head                 # create the tables
-python -m backend.seed               # optional: demo users + 12 sample recipes with photos
+pip install -r requirements.txt
+copy .env.example .env
+```
+
+Edit `.env` and configure your `SECRET_KEY`.
+
+Create the database tables:
+
+```bash
+alembic upgrade head
+```
+
+Optionally, load demo data:
+
+```bash
+python -m backend.seed
+```
+
+Start the application:
+
+```bash
+uvicorn backend.main:app --reload
+```
+
+Open http://127.0.0.1:8000.
+
+API documentation: http://127.0.0.1:8000/docs.
+
+### Local Setup (Linux / macOS)
+
+```bash
+git clone https://github.com/pavithra-ayeram/recipe-website.git
+cd recipe-website
+
+python -m venv .venv
+source .venv/bin/activate
+
+pip install -r requirements.txt
+cp .env.example .env
+
+# Configure SECRET_KEY in .env
+alembic upgrade head
+python -m backend.seed
 
 uvicorn backend.main:app --reload
 ```
 
-Open http://127.0.0.1:8000 – API docs at http://127.0.0.1:8000/docs.
-Demo logins after seeding: `demo@example.com` or `maria@example.com`, password `demo12345` (**development only**).
+## Demo Data
 
-### Demo data
+The optional seed command:
 
-`python -m backend.seed` loads **2 users, 12 recipes and ~60 ingredients**. Every recipe has a photo, a
-full ingredient list with amounts, cooking time, servings, calories, appliances, allergens and step-by-step
-instructions (e.g. try *Avoid allergen: peanut*, *Appliance: blender*, or *Max time: 15*).
+```bash
+python -m backend.seed
+```
 
-- It is safe to re-run: nothing is duplicated, and missing image files are restored.
-- The data is in `backend/seed_data/recipes.json`; images in `backend/seed_data/images/`.
-- The images are **illustrations generated by `scripts/generate_seed_images.py`** (needs `pip install Pillow`),
-  not photographs. To use real photos, overwrite the files with the same names and re-run the seed command
-  after deleting the old copies from `uploads/`.
+Loads:
+
+- 2 demo users.
+- 12 sample recipes.
+- Approximately 60 ingredients.
+- Recipe images and complete ingredient lists with quantities.
+- Cooking time, servings, calories, appliances and allergens.
+- Step-by-step cooking instructions.
+
+The seed operation is idempotent: it avoids duplicating existing records and restores missing image files.
+
+Sample filtering scenarios include:
+
+- Avoid allergen: peanut.
+- Appliance: blender.
+- Maximum cooking time: 15 minutes.
+
+**Image note:** The bundled recipe images are illustrations generated using `scripts/generate_seed_images.py`, rather than photographs. The script requires Pillow.
+
+To generate the images:
+
+```bash
+pip install Pillow
+python scripts/generate_seed_images.py
+```
+
+Real photographs can replace the illustrations using the existing filenames. Remove the old copies from the upload directory and rerun the seed command to restore the replacements.
 
 ## Configuration
 
-All settings are environment variables (see `.env.example`).
+All application settings are controlled through environment variables. See `.env.example` for the complete configuration.
 
 | Variable | Default | Purpose |
-|----------|---------|---------|
-| `ENVIRONMENT` | `development` | `production` refuses to start without `SECRET_KEY` |
-| `SECRET_KEY` | random per run (dev only) | signs JWTs – **required in production** |
-| `DATABASE_URL` | local SQLite file | e.g. `mysql+pymysql://user:pass@host/db?charset=utf8mb4` |
-| `ACCESS_TOKEN_EXPIRE_MINUTES` | `60` | login session length |
-| `UPLOAD_DIR` / `MAX_UPLOAD_MB` | `./uploads` / `5` | image storage |
-| `CORS_ORIGINS` | *(none)* | only if the frontend is hosted on another origin |
-| `LOGIN_MAX_ATTEMPTS` / `LOGIN_WINDOW_SECONDS` | `5` / `900` | login throttling |
-| `FORWARDED_ALLOW_IPS` | `127.0.0.1` | set to `*` behind a reverse proxy (Render) so client IPs are real |
-| `SEED_DEMO_DATA` | *(off)* | `true` = load demo users/recipes/photos at start |
-| `RESET_LEGACY_SCHEMA` | *(off)* | `true` = one-time deletion of old-version tables (see Deploy section) |
+|---|---|---|
+| `ENVIRONMENT` | `development` | Application environment; production requires `SECRET_KEY` |
+| `SECRET_KEY` | Random per run (development only) | JWT signing key; mandatory in production |
+| `DATABASE_URL` | Local SQLite file | Database connection string; PostgreSQL, SQLite or MySQL |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | `60` | JWT access token lifetime |
+| `UPLOAD_DIR` | `./uploads` | Directory for uploaded images |
+| `MAX_UPLOAD_MB` | `5` | Maximum permitted image upload size |
+| `CORS_ORIGINS` | None | Allowed origins when frontend and backend are hosted separately |
+| `LOGIN_MAX_ATTEMPTS` | `5` | Maximum login attempts |
+| `LOGIN_WINDOW_SECONDS` | `900` | Login rate-limit window in seconds |
+| `FORWARDED_ALLOW_IPS` | `127.0.0.1` | Trusted forwarded IPs behind reverse proxies |
+| `SEED_DEMO_DATA` | Off | Set to `true` to load demo data during startup |
+| `RESET_LEGACY_SCHEMA` | Off | One-time deletion of legacy schema tables when explicitly enabled |
 
-## API overview
+### Database Configuration
 
-All endpoints are under `/api` (full schema at `/docs`).
+SQLite is used by default for local development.
 
-| Method | Path | Auth | Description |
-|--------|------|------|-------------|
-| POST | `/signup` | – | create an account |
-| POST | `/login` | – | returns a JWT |
-| GET | `/me` | ✔ | current user |
-| GET | `/recipes` | optional | search/filter: `q`, `ingredients`, `exclude_allergens`, `devices`, `max_time`, `max_calories`, `mine`, `skip`, `limit` |
-| GET | `/recipes/{id}` | – | one recipe |
-| POST | `/recipes` | ✔ | create |
-| PUT / DELETE | `/recipes/{id}` | ✔ owner | update / delete |
-| GET | `/ingredients` | – | list (`q`, `category`) |
-| POST | `/ingredients` | ✔ | create |
-| PUT / DELETE | `/ingredients/{id}` | ✔ creator | update / delete (not while in use) |
-| POST | `/uploads/image` | ✔ | upload PNG/JPEG/GIF/WebP, returns `{ "url": "/uploads/…" }` |
-| GET | `/health` | – | liveness + database check |
+Example MySQL connection:
+
+```env
+DATABASE_URL=mysql+pymysql://user:pass@host/db?charset=utf8mb4
+```
+
+PostgreSQL can be configured through the corresponding SQLAlchemy connection URL.
+
+## API Reference
+
+All endpoints are prefixed with `/api`.
+
+Interactive API documentation is available at `/docs`.
+
+| Method | Endpoint | Authentication | Description |
+|---|---|---|---|
+| POST | `/signup` | Public | Register a new account |
+| POST | `/login` | Public | Authenticate and receive a JWT |
+| GET | `/me` | Bearer token | Retrieve the current user |
+| GET | `/recipes` | Optional | Retrieve, search and filter recipes |
+| GET | `/recipes/{id}` | Public | Retrieve an individual recipe |
+| POST | `/recipes` | Required | Create a recipe |
+| PUT | `/recipes/{id}` | Owner only | Update a recipe |
+| DELETE | `/recipes/{id}` | Owner only | Delete a recipe |
+| GET | `/ingredients` | Public | Browse ingredients with optional search and category filters |
+| POST | `/ingredients` | Required | Add an ingredient |
+| PUT | `/ingredients/{id}` | Creator only | Update an ingredient |
+| DELETE | `/ingredients/{id}` | Creator only | Delete an unused ingredient |
+| POST | `/uploads/image` | Required | Upload a recipe image |
+| GET | `/health` | Public | Application liveness and database health check |
+
+### Recipe Search and Filtering
+
+The `GET /api/recipes` endpoint supports the following query parameters:
+
+| Parameter | Description |
+|---|---|
+| `q` | Search recipes by text |
+| `ingredients` | Filter by required ingredients; all selected ingredients must match |
+| `exclude_allergens` | Exclude recipes containing specified allergens |
+| `devices` | Filter by required appliances |
+| `max_time` | Maximum cooking time |
+| `max_calories` | Maximum calorie count |
+| `mine` | Restrict results to the authenticated user's recipes |
+| `skip` | Number of results to skip |
+| `limit` | Maximum number of results returned |
+
+Multiple filters can be combined to narrow down recipe results.
+
+### Image Uploads
+
+`POST /api/uploads/image`
+
+Supported formats:
+
+- PNG
+- JPEG
+- GIF
+- WebP
+
+Successful uploads return an image URL:
+
+```json
+{
+  "url": "/uploads/..."
+}
+```
 
 ## Tests
 
+The project uses pytest for backend testing.
+
+### Setup
+
 ```bash
 pip install -r requirements-dev.txt
+```
+
+### Run Tests
+
+```bash
 pytest
 ```
 
-CI (`.github/workflows/ci.yml`) runs the tests, applies the migrations to a fresh database and
-syntax-checks the frontend JavaScript on every push.
+The test suite covers:
 
-## Deploy to Render (Blueprint)
+- User authentication and authorization.
+- Recipe creation, retrieval, updating and deletion.
+- Recipe ownership permissions.
+- Ingredient management.
+- Search and filtering combinations.
+- Image upload validation.
+- Demo data seeding.
+- Frontend page serving.
 
-The repo contains two Blueprints:
+### Continuous Integration
 
-| File | Use it when |
-|------|-------------|
-| `render.yaml` | you **already have** a Render Postgres (a workspace can only have one free Postgres). You paste its connection string once. |
-| `render.with-database.yaml` | you have no database yet; it creates a free Postgres for you. Copy it over `render.yaml` first (or choose that file name when creating the Blueprint). |
+GitHub Actions runs automated checks on every push, including:
 
-**Steps (existing database)**
+- Backend pytest suite.
+- Database migrations against a fresh database.
+- Frontend JavaScript syntax checks.
 
-1. Push this project to GitHub (the `.env`, `*.db` and `uploads/` files are git-ignored).
-2. Render dashboard → **New → Blueprint** → select the repo → **Apply**.
-3. When asked for `DATABASE_URL`, paste the **Internal Database URL** of your Postgres
-   (Dashboard → your database → *Connections*).
-4. If that database still contains tables of an **older version** of this app, the first deploy stops with a
-   message saying so. Either use an empty database, or set `RESET_LEGACY_SCHEMA` to `true` for one deploy
-   (Web service → *Environment*) to **delete the old tables** and start fresh. It never drops anything once the
-   database is managed by Alembic.
-5. Open the service URL. Health check: `/api/health`.
+## Deployment
 
-Render builds with `pip install -r requirements.txt` on the Python version in `.python-version` (no Docker).
-On every start it waits for the database, runs `alembic upgrade head`, optionally loads the demo data
-(`SEED_DEMO_DATA=true`) and starts the server (see `startCommand` in `render.yaml`).
+CookBook is deployed on Render using native Python services without Docker.
 
-**Free-tier caveats** (check Render's docs for current limits): the service sleeps after 15 minutes without traffic
-(first request ~1 min), free Postgres databases expire after 30 days, and the filesystem is ephemeral – photos that
-users upload are lost on restart (the UI then shows a placeholder). Demo photos are restored on every start.
-For real use: paid instance with a persistent disk, or object storage (S3 / Cloudinary), plus a paid database.
+The repository includes two deployment configurations:
 
-Set `SEED_DEMO_DATA` to `false` for anything beyond a demo: the demo accounts use a public password.
+| File | Purpose |
+|---|---|
+| `render.yaml` | Standard Render deployment configuration |
+| `render.with-database.yaml` | Deployment configuration with a managed database |
 
-## Design notes & security
+### Deploy Your Own Instance
 
-- **No secrets in the repo** – configuration comes from the environment.
-- Passwords are hashed with bcrypt; login attempts are throttled per IP + email.
-- All user input is validated server-side (Pydantic) – the browser checks are only for convenience.
-- The frontend builds the DOM with `textContent`, so recipe text can never inject HTML (no XSS);
-  a strict Content-Security-Policy is sent as a second layer.
-- Uploads are identified by their file signature (not the client filename), size-limited and
-  stored under random names.
-- The JWT is kept in `localStorage` (simple, works with a static frontend). The trade-off is that an XSS
-  bug would expose it; HttpOnly cookies + CSRF protection are the next hardening step.
-- The login throttle is in-memory (per process). With several workers use a shared store such as Redis.
-- Allergen filtering is deliberately broad (substring match on tags **and** ingredient names): hiding too much
-  is safer than hiding too little. It is a convenience, not medical advice.
-- Hosts with an ephemeral filesystem (e.g. Render free tier) lose uploaded images on redeploy –
-  mount a persistent disk or move uploads to object storage (S3, Cloudinary).
+1. Push the repository to GitHub.
+2. Create a new Blueprint on Render.
+3. Connect your GitHub repository.
+4. Select the appropriate Render Blueprint configuration.
+5. Configure environment variables, including `SECRET_KEY` and `DATABASE_URL`.
+6. Configure upload storage and other production settings.
+7. Deploy the application.
+8. Verify the deployment through `/api/health` and `/docs`.
 
-## Upgrading from the first version
+### Production Considerations
 
-The database schema changed (new recipe fields, `recipe_ingredients` table, migrations). Start from a
-fresh database and run `alembic upgrade head`; old data is not migrated automatically.
+- Always configure a strong, persistent `SECRET_KEY` in production.
+- Use PostgreSQL or another persistent database for production data.
+- Configure persistent storage or external object storage for uploaded images if they need to survive redeployments.
+- Keep demo data seeding disabled unless explicitly required.
+- Review the legacy schema reset setting before enabling it.
+- Configure trusted proxy IP forwarding appropriately when running behind Render's reverse proxy.
+
+---
+
+**Repository:** https://github.com/pavithra-ayeram/recipe-website
+
+**Live Demo:** https://cookbook-flxf.onrender.com
